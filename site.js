@@ -11,11 +11,13 @@ function brode(anime){if(!noms.length)return;var v=(champ&&champ.value.trim())||
 if(champ){champ.value=lire('zoe-prenom')||'';champ.addEventListener('input',function(){ecrire('zoe-prenom',champ.value.trim());brode()})}
 document.addEventListener('change',function(e){var t=e.target;
   if(t.name==='fil')noms.forEach(function(n){n.dataset.fil=t.value});
-  if(t.name==='tissu'){$('.tambour').dataset.tissu=t.value;$('.hero').dataset.tissu=t.value}});
+  if(t.name==='tissu')document.querySelectorAll('.tambour,.hero,.bande').forEach(function(z){z.dataset.tissu=t.value});
+  if(t.name==='broder'){$('.perso').hidden=!t.checked;$('.bande .nom').hidden=!t.checked}});
 document.querySelectorAll('[data-essai]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
   if(!f.dataset.achat){location.href='trousse-prenom.html';return}
-  var d=[],fil=f.querySelector('[name=fil]:checked'),pr=f.querySelector('[name=prenom]'),ta=f.querySelector('[name=taille]');
-  if(pr&&pr.value.trim())d.push('Prénom : '+pr.value.trim()+', fil '+fil.parentNode.textContent.trim().toLowerCase());
+  var d=[],fil=f.querySelector('[name=fil]:checked'),pr=f.querySelector('[name=prenom]'),ta=f.querySelector('[name=taille]'),ti=f.querySelector('[name=tissu]:checked'),br=f.querySelector('[name=broder]');
+  if(ti)d.push('Tissu '+ti.parentNode.textContent.trim().toLowerCase());
+  if(pr&&(!br||br.checked)&&pr.value.trim())d.push('Prénom : '+pr.value.trim()+', fil '+fil.parentNode.textContent.trim().toLowerCase());
   if(ta&&ta.value.trim())d.push('Taille : '+ta.value.trim());
   d=d.join(', ');var l=pan.find(function(x){return x.i===f.dataset.achat&&x.d===d});
   if(l)l.q++;else pan.push({i:f.dataset.achat,d:d,q:1});dessine();tiroir.showModal()})});
